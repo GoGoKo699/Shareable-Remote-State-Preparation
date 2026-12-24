@@ -1,0 +1,24 @@
+# Remote state preparation with shareable entanglement
+
+> Alice knows each target's classical description. Count forward classical bits under r-extendibility on Bob's side. The asymptotic criterion is vanishing worst-case trace distance to the entire product at fixed spectrum, dimension and extension order.
+
+## Story and study
+
+- [Overview](README.md) gives the qubit rate, method and scope.
+- [Scientific route](science/README.md) explains the role of correlations.
+- [Bridge](learning/BRIDGE.md) develops the two-slot example from Watrous's text.
+- [Milestones](learning/MILESTONES.md) connect 30 questions with the proofs.
+
+## Claims and dependencies
+
+- [Model and rate](science/model.md) defines r including Bob, the mean occupation constraint and the order of limits.
+- [Resource](science/resource.md) proves exact one-input preparation, zero forward yield for two or more slots and the particular state's reverse and two-way yield.
+- [Converse](science/converse.md) allows arbitrary joint resources and collective decoders. Follow the replicated test, symmetry sectors and entropy dual.
+- [Construction](science/coding.md) accounts for one resource per site, the rotation list, ignored slots and the failure message. The local gate cost is unrestricted.
+- [Examples](science/examples.md) derives flat-spectrum and nonflat rates and the distinct growing-dimension consequence. Do not infer zero-error optimality or two-way undistillability.
+
+## Evidence
+
+- [Related work](references/related-work.md) separates the mixed-resource question from mixed targets.
+- [Bibliography](references/references.bib) gives source identifiers.
+- [Reproduction guide](verification/README.md) and [finite tests](verification/check.py) cover occupations, twirling, complex-valued steering and comparison-state identities.
