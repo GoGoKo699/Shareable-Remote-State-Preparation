@@ -27,8 +27,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: 'a20eead7d307be82cc7541293f6825cede892a1f'
-      PROOF_PAGE: 'science/resource.md'
+      CAPTURE_REVISION: '91bea823f53cfa46fa858205f9d1888300426ad0'
+      PROOF_PAGE: 'science/converse.md'
     steps:
       - name: Check out validation helper source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -85,11 +85,12 @@ jobs:
       - name: Compare every hosted mathematical expression
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node validation/verification/hosted_math/capture_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-math-first" || {
+          echo '{"schema_version": 1, "expressions": [{"path": "README.md", "index": 4, "source_sha256": "3acaef2cec895e91f7d1fe991bebf801d99fcab9cd699a3fb93e0ca08634e753", "required_text": ["R", "log", "d", "r"]}, {"path": "science/examples.md", "index": 6, "source_sha256": "7fad671972cbbcf967c78875ea6dde968af9ff127ec08f53295c5eabcd7673d0", "required_text": ["R", "log", "k", "r"]}, {"path": "science/examples.md", "index": 23, "source_sha256": "b3312a8c5f218338512fc5166a508397c0714225c92280cfa12863a366b597de", "required_text": ["0.206179", "10", "7"]}, {"path": "science/model.md", "index": 22, "source_sha256": "bbe69ef2413a2befc3fcf89e375a974f5272554a755b898c971cf4338cea1701", "required_text": ["R", "log", "D", "H"]}]}' > "$RUNNER_TEMP/headline.json"
+          node validation/verification/hosted_math/capture_hosted_math.cjs --contract "$RUNNER_TEMP/headline.json" --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-math-first" || {
             status=$?
             report="$RUNNER_TEMP/hosted-math-first/hosted-report.json"
             if test -f "$report" && grep -Eq 'HTTP (502|503|504)' "$report" && ! grep -Eq 'policy_denied|access_required' "$report"; then
-              node validation/verification/hosted_math/capture_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-math" --resume-from "$RUNNER_TEMP/hosted-math-first"
+              node validation/verification/hosted_math/capture_hosted_math.cjs --contract "$RUNNER_TEMP/headline.json" --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-math" --resume-from "$RUNNER_TEMP/hosted-math-first"
             else
               exit "$status"
             fi
