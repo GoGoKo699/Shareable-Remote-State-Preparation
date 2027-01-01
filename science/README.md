@@ -4,6 +4,12 @@ Imagine that Alice's link to Bob is one marginal of a state with two interchange
 
 **The cost is controlled by how little the joint state has to reveal about the chosen basis.** For two qubits, the symmetric space has three directions. If Bob must receive a pure state then the joint output is fixed. For a mixed target Alice can place probability on several directions while keeping exactly the same one-receiver state. More entropy in that mixture means fewer bits to select the basis. The lower bound proves that no other sector or correlation across sites does better.
 
+## The fixed-error staircase
+
+For r interchangeable receivers, tolerating whole-word trace error ε reduces the pure-state rate to log₂ binom(d+m−1,m) with m=ceil(r(1−ε)).
+
+[Read the argument](fixed-error.md) · [Check the example](../verification/check_fixed_error.py)
+
 ## Follow the argument
 
 1. [Model and theorem](model.md) defines the physical receiver, the extension and the global error criterion.
