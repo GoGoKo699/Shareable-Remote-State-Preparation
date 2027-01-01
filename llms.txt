@@ -22,3 +22,6 @@
 - [Related work](references/related-work.md) separates the mixed-resource question from mixed targets.
 - [Bibliography](references/references.bib) gives source identifiers.
 - [Reproduction guide](verification/README.md) and [finite tests](verification/check.py) cover occupations, twirling, complex-valued steering and comparison-state identities.
+
+For r interchangeable receivers, tolerating whole-word trace error ε reduces the pure-state rate to log₂ binom(d+m−1,m) with m=ceil(r(1−ε)).
+https://github.com/GoGoKo699/Shareable-Remote-State-Preparation/blob/main/science/fixed-error.md

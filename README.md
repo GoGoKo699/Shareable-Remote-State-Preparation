@@ -10,6 +10,14 @@ R_r=\log_2\binom{d+r-1}{r}.
 
 For a qubit and two slots this is **log₂ 3 ≈ 1.585 bits**. Two identical pure qubits live in a three-dimensional symmetric space. Alice can exploit that space even though Bob has just one qubit.
 
+## The fixed-error staircase
+
+For r interchangeable receivers, tolerating whole-word trace error ε reduces the pure-state rate to log₂ binom(d+m−1,m) with m=ceil(r(1−ε)).
+
+[Read the argument](science/fixed-error.md) · [Check the example](verification/check_fixed_error.py)
+
+Run `python3 verification/check_fixed_error.py` from the repository root.
+
 ## What changes for mixed states?
 
 Fix the eigenvalues and let Alice choose an arbitrary eigenbasis at each site. The most economical joint state of the receiver slots can have correlations. For two qubit slots the following rates illustrate the effect.
